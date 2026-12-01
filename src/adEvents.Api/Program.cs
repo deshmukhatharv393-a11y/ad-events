@@ -6,14 +6,44 @@ using adEvents.Infrastructure.Identity;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.IdentityModel.Tokens;
+using adEvents.Application.Services;
+using adEvents.Api.Middleware;
+using Microsoft.OpenApi.Models;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddControllers();
+builder.Services.AddExceptionHandler<ApiExceptionHandler>();
+builder.Services.AddProblemDetails();
 builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddSwaggerGen();
+
+builder.Services.AddSwaggerGen(c =>
+{
+    c.SwaggerDoc("v1", new OpenApiInfo { Title = "adEvents API", Version = "v1" });
+
+    c.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
+    {
+        Name = "Authorization",
+        Type = SecuritySchemeType.Http,
+        Scheme = "bearer",
+        BearerFormat = "JWT",
+        In = ParameterLocation.Header,
+        Description = "Paste the token only, without the word Bearer."
+    });
+
+    c.AddSecurityRequirement(new OpenApiSecurityRequirement
+    {
+        {
+            new OpenApiSecurityScheme
+            {
+                Reference = new OpenApiReference { Type = ReferenceType.SecurityScheme, Id = "Bearer" }
+            },
+            Array.Empty<string>()
+        }
+    });
+});
 
 var provider = builder.Configuration["DatabaseProvider"];
 var connectionString = builder.Configuration.GetConnectionString("Default");
@@ -61,6 +91,11 @@ builder.Services.AddSingleton(new JwtSettings(
     jwt["Issuer"]!, jwt["Audience"]!, jwt["Key"]!, int.Parse(jwt["ExpiryMinutes"]!)));
 builder.Services.AddScoped<ITokenService, JwtTokenService>();
 
+builder.Services.AddScoped<IEventService, EventService>();
+
+builder.Services.AddScoped<IEventRepository, EventRepository>();
+builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
+
 var app = builder.Build();
 
 using (var scope = app.Services.CreateScope())
@@ -69,7 +104,11 @@ using (var scope = app.Services.CreateScope())
         scope.ServiceProvider,
         builder.Configuration["SeedAdmin:Email"],
         builder.Configuration["SeedAdmin:Password"]);
+
+    await CategorySeeder.SeedAsync(scope.ServiceProvider.GetRequiredService<AppDbContext>());  
 }
+
+app.UseExceptionHandler();
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
