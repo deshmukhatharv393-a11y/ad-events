@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>adEvents</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 0; background: #f3f5f9; color: #1b2330; }
+    header { background: #1b2330; color: #fff; padding: 12px 24px; display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+    header h1 { font-size: 1.2rem; margin: 0; margin-right: auto; }
+    header button { background: none; border: 1px solid #fff; color: #fff; padding: 6px 12px; border-radius: 6px; cursor: pointer; }
+    header button.active { background: #fff; color: #1b2330; }
+    main { max-width: 900px; margin: 24px auto; padding: 0 16px; }
+    .card { background: #fff; border: 1px solid #d8dde6; border-radius: 10px; padding: 16px; margin-bottom: 12px; }
+    .card h3 { margin: 0 0 4px; }
+    .muted { color: #5b6677; font-size: 0.9rem; }
+    label { display: block; margin: 10px 0 4px; font-weight: 600; }
+    input, select, textarea { width: 100%; padding: 8px; border: 1px solid #b9c1ce; border-radius: 6px; box-sizing: border-box; font: inherit; }
+    button.primary { background: #0f6b6a; color: #fff; border: 0; padding: 8px 16px; border-radius: 6px; cursor: pointer; margin-top: 12px; }
+    button.danger { background: #b3261e; color: #fff; border: 0; padding: 6px 12px; border-radius: 6px; cursor: pointer; }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    .msg { padding: 10px 14px; border-radius: 6px; margin-bottom: 12px; background: #e4f1f1; }
+    .msg.error { background: #fbe4e2; color: #8a1c14; }
+    .tag { display: inline-block; padding: 2px 8px; border-radius: 99px; background: #e3e7ee; font-size: 0.8rem; margin-left: 6px; }
+    table { width: 100%; border-collapse: collapse; background: #fff; }
+    th, td { text-align: left; padding: 8px; border-bottom: 1px solid #e3e7ee; font-size: 0.92rem; }
+    .auth { max-width: 380px; margin: 8vh auto; }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.24.7/babel.min.js"></script>
+
+  <script type="text/babel" src="js/api.js"></script>
+  <script type="text/babel" src="js/screens.js"></script>
+  <script type="text/babel" src="js/manage.js"></script>
+  <script type="text/babel" src="js/app.js"></script>
+</body>
+</html>
