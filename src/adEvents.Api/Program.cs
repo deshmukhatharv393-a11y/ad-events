@@ -9,6 +9,7 @@ using Microsoft.IdentityModel.Tokens;
 using adEvents.Application.Services;
 using adEvents.Api.Middleware;
 using Microsoft.OpenApi.Models;
+using adEvents.Infrastructure.Notifications;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -95,6 +96,11 @@ builder.Services.AddScoped<IEventService, EventService>();
 
 builder.Services.AddScoped<IEventRepository, EventRepository>();
 builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
+
+builder.Services.AddScoped<IBookingRepository, BookingRepository>();
+builder.Services.AddScoped<IBookingService, BookingService>();
+builder.Services.AddScoped<INotificationService, LogNotificationService>();
+
 
 var app = builder.Build();
 

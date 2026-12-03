@@ -24,7 +24,7 @@
 
   <ItemGroup>
     <ProjectReference Include="../../src/adEvents.Application/adEvents.Application.csproj" />
-    <ProjectReference Include="..\..\src\adEvents.Domain\abEvents.Domain.csproj" />
+    <ProjectReference Include="..\..\src\adEvents.Domain\adEvents.Domain.csproj" />
   </ItemGroup>
 
 </Project>
