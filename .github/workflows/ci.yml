@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [develop, main]
+  push:
+    branches: [develop]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v4
+
+      - name: Set up .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Restore packages
+        run: dotnet restore abEvents.sln
+
+      - name: Build (Release)
+        run: dotnet build abEvents.sln --configuration Release --no-restore
+
+      - name: Run unit tests
+        run: dotnet test abEvents.sln --configuration Release --no-build --verbosity normal
+
+      - name: Publish the API
+        run: dotnet publish src/adEvents.Api/adEvents.Api.csproj --configuration Release --no-build --output ./publish
+
+      - name: Upload the build as an artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: api-build
+          path: ./publish
