@@ -1,7 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <ItemGroup>
-    <ProjectReference Include="..\adEvents.Domain\abEvents.Domain.csproj" />
+    <ProjectReference Include="..\adEvents.Domain\adEvents.Domain.csproj" />
   </ItemGroup>
 
   <PropertyGroup>
