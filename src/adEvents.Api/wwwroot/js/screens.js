@@ -32,7 +32,8 @@ function MyBookings() {
                 <td>{b.eventTitle}</td>
                 <td>{formatDate(b.startsAtUtc)}</td>
                 <td>{b.venue}</td>
-                <td><span className="tag">{b.status}</span></td>
+                <td><span className={"tag " + b.status}>{b.status}</span>
+</td>
                 <td>{b.status !== 'Cancelled' && <button className="danger" onClick={() => cancel(b.id)}>Cancel</button>}</td>
               </tr>
             ))}
