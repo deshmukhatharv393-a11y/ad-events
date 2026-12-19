@@ -83,7 +83,8 @@ function Manage() {
                 <td>{e.title}</td>
                 <td>{formatDate(e.startsAtUtc)}</td>
                 <td>{e.capacity - e.seatsLeft} / {e.capacity}</td>
-                <td><span className="tag">{e.status}</span></td>
+                <td><span className={"tag " + e.status}>{e.status}</span>
+</td>
                 <td>
                   {e.status === 'Draft' && <button className="primary" onClick={() => run(() => api(`/events/${e.id}/publish`, { method: 'POST' }), 'Event published.')}>Publish</button>}{' '}
                   <button className="primary" onClick={() => showBookings(e)}>Bookings</button>{' '}
@@ -103,7 +104,8 @@ function Manage() {
               <thead><tr><th>Name</th><th>Email</th><th>Status</th><th>Booked</th></tr></thead>
               <tbody>
                 {viewing.rows.map((r) => (
-                  <tr key={r.id}><td>{r.fullName}</td><td>{r.email}</td><td><span className="tag">{r.status}</span></td><td>{formatDate(r.createdAtUtc)}</td></tr>
+                  <tr key={r.id}><td>{r.fullName}</td><td>{r.email}</td><td><span className={"tag " + r.status}>{r.status}</span>
+</td><td>{formatDate(r.createdAtUtc)}</td></tr>
                 ))}
               </tbody>
             </table>

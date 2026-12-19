@@ -71,7 +71,8 @@ function Events({ user }) {
       {events.length === 0 && <p className="muted">No events to show yet.</p>}
       {events.map((e) => (
         <div className="card" key={e.id}>
-          <h3>{e.title} <span className="tag">{e.status}</span><span className="tag">{e.categoryName}</span></h3>
+          <h3>{e.title} <span className={"tag " + e.status}>{e.status}</span>
+<span className="tag">{e.categoryName}</span></h3>
           <div className="muted">{formatDate(e.startsAtUtc)} at {e.venue}</div>
           <p>{e.description}</p>
           <div className="muted">{e.seatsLeft} of {e.capacity} seats left</div>
